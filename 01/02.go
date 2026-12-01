@@ -1,10 +1,10 @@
 package main
 
 import (
-	"fmt"
 	"bufio"
-	"os"
+	"fmt"
 	"log"
+	"os"
 	"sort"
 	"strconv"
 )
@@ -23,7 +23,7 @@ func main() {
 	}
 
 	type kv struct {
-		Key string
+		Key   string
 		Value int
 	}
 
@@ -39,7 +39,7 @@ func main() {
 	total := 1
 	for _, x := range ss[:3] {
 		num, _ := strconv.Atoi(x.Key)
-		total = total*num
+		total = total * num
 	}
 
 	fmt.Println(total)
