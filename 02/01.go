@@ -16,21 +16,20 @@ func main() {
 	current := 0
 	j := 1
 
-	for i := 0; i < len(line); i++ {
-		for {
+	for _, pos := range line {
+		for ; ; j++ {
 			current++
 			if j >= len(waypoints) {
 				j = 0
 			}
 
-			if byte(line[i]) == waypoints[j] {
+			if byte(pos) == waypoints[j] {
 				total += current
 				current = 0
 				j++
 				break
 			}
 
-			j++
 		}
 	}
 
