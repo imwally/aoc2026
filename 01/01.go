@@ -1,27 +1,22 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"log"
-	"os"
 	"sort"
 	"strconv"
+
+	aocutil "github.com/imwally/aoc2026"
 )
 
 func main() {
+	lines := aocutil.GetLinesFromFile("input.txt")
+
 	ids := make(map[string]int)
-
-	f, err := os.Open("input.txt")
-	if err != nil {
-		log.Println(err)
+	for _, line := range lines {
+		ids[line]++
 	}
 
-	scanner := bufio.NewScanner(f)
-	for scanner.Scan() {
-		ids[scanner.Text()]++
-	}
-
+	// Create kv struct for which we can create a slice to sort by value.
 	type kv struct {
 		Key   string
 		Value int
@@ -36,11 +31,21 @@ func main() {
 		return ss[i].Value > ss[j].Value
 	})
 
-	total := 1
+	// Part 1
+	dayOneTotal := 1
 	for _, x := range ss[:3] {
 		num, _ := strconv.Atoi(x.Key)
-		total = total * num
+		dayOneTotal = dayOneTotal * num
 	}
 
-	fmt.Println(total)
+	fmt.Println("Day 1:", dayOneTotal)
+
+	// Part 2
+	dayTwoTotal := 1
+	for _, x := range ss[len(ss)-3:] {
+		num, _ := strconv.Atoi(x.Key)
+		dayTwoTotal = dayTwoTotal * num
+	}
+
+	fmt.Println("Day 2:", dayTwoTotal)
 }
