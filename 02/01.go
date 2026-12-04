@@ -8,28 +8,29 @@ import (
 
 func main() {
 	lines := aocutil.GetLinesFromFile("input.txt")
-	line := lines[0]
 
-	waypoints := "roygbv"
+	wayPoints := "roygbv"
+
+	// Way point position
+	wpp := 1
 
 	total := 0
 	current := 0
-	j := 1
 
-	for _, pos := range line {
-		for ; ; j++ {
+	for _, pos := range lines[0] {
+		for ; ; wpp++ {
 			current++
-			if j >= len(waypoints) {
-				j = 0
+
+			if wpp >= len(wayPoints) {
+				wpp = 0
 			}
 
-			if byte(pos) == waypoints[j] {
+			if byte(pos) == wayPoints[wpp] {
 				total += current
 				current = 0
-				j++
+				wpp++
 				break
 			}
-
 		}
 	}
 
